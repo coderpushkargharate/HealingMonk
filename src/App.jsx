@@ -1,19 +1,30 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useId } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 
 /* ================= IMAGE BOX ================= */
 const ImageBox = ({ image, onUpload, label }) => {
+  const inputId = useId(); // Unique ID for label-input association
+
   return (
     <div className="w-full sm:w-[230px] h-[310px] border-2 border-gray-300 bg-white flex items-center justify-center relative overflow-hidden rounded-lg shadow-sm">
-      {image ? (
-        <img src={image} className="w-full h-full object-contain p-1" alt="Uploaded" />
-      ) : (
-        <label className="text-xs text-gray-500 cursor-pointer text-center px-2 font-medium">
-          {label || "Upload image"}
-          {onUpload && <input type="file" className="hidden" onChange={onUpload} />}
-        </label>
-      )}
+      <label htmlFor={inputId} className="w-full h-full cursor-pointer">
+        {image ? (
+          <img src={image} className="w-full h-full object-contain p-1" alt="Uploaded" />
+        ) : (
+          <div className="text-xs text-gray-500 text-center px-2 font-medium">
+            {label || "Upload image"}
+          </div>
+        )}
+        {onUpload && (
+          <input
+            id={inputId}
+            type="file"
+            className="hidden"
+            onChange={onUpload}
+          />
+        )}
+      </label>
     </div>
   );
 };
@@ -46,7 +57,7 @@ const AssessmentReport = () => {
     {
       title: "Forward bending",
       key: "move1",
-      idealImage: "/Screenshot_27-12-2025_9443_.jpeg",
+      idealImage: "/19d87889-389d-49c0-825a-e72d2c0a0ef4.jpeg",
       comments:
         "There is a deviation from the ideal image as the image shows",
       score: "35/100",
@@ -54,7 +65,7 @@ const AssessmentReport = () => {
     {
       title: "Back extension",
       key: "move2",
-      idealImage: "/Screenshot_27-12-2025_94349_.jpeg",
+      idealImage: "/19d87889-389d-49c0-825a-e72d2c0a0ef4.jpeg",
       comments:
         "The knees are unable to keep straight  Hamstrings tightness is the reason behind",
       score: "35/100",
@@ -62,7 +73,7 @@ const AssessmentReport = () => {
     {
       title: "Side bending",
       key: "move3",
-      idealImage: "/Screenshot_27-12-2025_94414_.jpeg",
+      idealImage: "/39feb4d6-986d-4e1e-ab94-d82aaeceb449.jpeg",
       comments:
         "Side bending is pretty good but still there is tightness in the latissimus dorsi\nThat is hindering with the complete movement",
       score: "50/100",
@@ -70,7 +81,7 @@ const AssessmentReport = () => {
     {
       title: "Squat",
       key: "move4",
-      idealImage: "/Screenshot_27-12-2025_94349_.jpeg",
+      idealImage: "/f8fe9c00-4ba8-4540-9c07-36fea2e571df.jpeg",
       comments:
         "The thighs are not parallel to the ground\nLack of strength might be the reason behind unable to complete the movement smoothly",
       score: "30/100",
@@ -387,7 +398,7 @@ const AssessmentReport = () => {
               </div>
               <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
                 <ImageBox
-                  label="Your Image"
+                  label="Upload Image"
                   image={images[move.key]}
                   onUpload={(e) => handleUpload(move.key, e)}
                 />
